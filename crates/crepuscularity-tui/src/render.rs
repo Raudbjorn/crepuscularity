@@ -934,7 +934,9 @@ fn build_include(
     };
 
     let full_path = match resolve_include_path(ctx.base_dir.as_deref(), file_path) {
-        Ok(path) => path,
+        Ok(path) => {
+            path
+        }
         Err(e) => return error_children(&e.to_string()),
     };
 
